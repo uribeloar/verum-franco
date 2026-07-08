@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verum Franco Mesón Italiano — Pastas, pizzas y frutti di mare en Zapopan Centro</title>
+<meta name="description" content="Verum Franco Mesón Italiano en Zapopan Centro: pastas al dente, pizzas al horno, frutti di mare, antipasti y tiramisú, en un mesón de ladrillo. 4.7★ con 1,700+ reseñas. Reserva por WhatsApp.">
+<meta name="theme-color" content="#7a2230">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍝</text></svg>">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="Verum Franco Mesón Italiano — Pastas, pizzas y frutti di mare">
+<meta property="og:description" content="Pastas al dente, pizzas al horno y frutti di mare en un mesón de ladrillo en Zapopan Centro. 4.7★ (1,700+ reseñas).">
+<meta property="og:image" content="img/scampi.jpg">
+<meta property="og:locale" content="es_MX">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        crema:  '#f4efe3',
+        crema2: '#eae0cd',
+        papel:  '#fdfaf1',
+        vino:   '#7a2230',
+        vinocl: '#9c3442',
+        verde:  '#566b3c',
+        oro:    '#b58a45',
+        orocl:  '#cda65f',
+        tinta:  '#2c2118',
+        tinta2: '#4d4030',
+        suave:  '#7d7059',
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        body:    ['Jost', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#f4efe3; }
+  .reveal { opacity:0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform: none; }
+  .reveal.d1 { transition-delay:.1s } .reveal.d2 { transition-delay:.2s } .reveal.d3 { transition-delay:.3s }
+  .text-vino-grad {
+    background: linear-gradient(180deg,#9c3442 0%,#7a2230 60%,#5c1622 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hairline { background: linear-gradient(90deg, transparent, #b58a45, transparent); }
+  .card-soft { box-shadow: 0 18px 44px -24px rgba(44,33,24,.5), 0 0 0 1px rgba(122,34,48,.12) inset; }
+  .menu-open { max-height: 520px; }
+  .menu-closed { max-height: 0; }
+  .menu-t { transition: max-height .45s ease; overflow:hidden; }
+</style>
+</head>
+<body class="font-body text-tinta bg-crema antialiased overflow-x-hidden selection:bg-vino/20 selection:text-tinta">
+
+<!-- ===================== NAV ===================== -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <a href="#top" class="flex items-center gap-2.5 group leading-none">
+        <span class="text-2xl">🍝</span>
+        <span>
+          <span class="font-display italic font-700 text-2xl sm:text-3xl text-vino block leading-none">Verum Franco</span>
+          <span class="block text-[9px] sm:text-[10px] font-600 tracking-[.34em] text-verde -mt-0.5 uppercase">Mesón Italiano</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-500 text-tinta2 uppercase tracking-wide">
+        <a href="#meson" class="hover:text-vino transition">El Mesón</a>
+        <a href="#cocina" class="hover:text-vino transition">La Cocina</a>
+        <a href="#carta" class="hover:text-vino transition">Carta</a>
+        <a href="#galeria" class="hover:text-vino transition">Galería</a>
+        <a href="#ubicacion" class="hover:text-vino transition">Ubicación</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#reservar" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-vino text-crema font-500 text-sm px-4 py-2 hover:bg-vinocl transition shadow-lg shadow-vino/20">
+          Reservar
+        </a>
+        <button id="hamb" aria-label="Menú" class="md:hidden text-vino p-2 -mr-2">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobmenu" class="menu-t menu-closed md:hidden bg-papel/98 backdrop-blur border-t border-vino/15">
+    <nav class="px-6 py-4 flex flex-col gap-1 text-tinta2 font-500 uppercase tracking-wide">
+      <a href="#meson" class="py-2.5 border-b border-tinta/5 hover:text-vino">El Mesón</a>
+      <a href="#cocina" class="py-2.5 border-b border-tinta/5 hover:text-vino">La Cocina</a>
+      <a href="#carta" class="py-2.5 border-b border-tinta/5 hover:text-vino">Carta</a>
+      <a href="#galeria" class="py-2.5 border-b border-tinta/5 hover:text-vino">Galería</a>
+      <a href="#ubicacion" class="py-2.5 border-b border-tinta/5 hover:text-vino">Ubicación</a>
+      <a href="#reservar" class="mt-3 mb-1 inline-flex justify-center rounded-full bg-vino text-crema font-600 px-5 py-3">Reservar por WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" class="relative min-h-[100svh] flex items-end overflow-hidden">
+  <img src="img/scampi.jpg" alt="Linguine frutti di mare con langostino de Verum Franco" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(30,18,14,.5) 0%, rgba(30,18,14,.12) 26%, rgba(30,18,14,.32) 52%, rgba(44,20,26,.8) 80%, rgba(40,16,22,.97) 100%)"></div>
+
+  <div class="relative z-10 w-full">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6 pb-14 sm:pb-20 pt-28">
+      <p class="reveal uppercase tracking-[.32em] text-orocl text-xs sm:text-sm mb-4 font-500">Zapopan Centro</p>
+      <h1 class="reveal d1 font-display leading-[.95]">
+        <span class="block italic font-700 text-[15vw] sm:text-8xl lg:text-9xl text-crema drop-shadow-[0_3px_22px_rgba(0,0,0,.55)]">Verum Franco</span>
+        <span class="block mt-2 uppercase text-base sm:text-2xl font-600 tracking-[.34em] text-orocl">Mesón Italiano</span>
+      </h1>
+      <p class="reveal d2 mt-6 max-w-xl text-lg sm:text-xl text-crema/90 leading-relaxed">
+        Cocina italiana de verdad: <span class="text-orocl font-500">pastas al dente</span>, pizzas al horno, frutti di mare y antipasti — en un mesón de ladrillo con buen vino.
+      </p>
+
+      <div class="reveal d3 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-crema/85 uppercase tracking-wide font-500">
+        <span class="inline-flex items-center gap-1.5"><span class="text-orocl">★</span> 4.7 · 1,700+ reseñas</span>
+        <span class="w-1 h-1 rounded-full bg-orocl/60"></span>
+        <span>Mesón italiano</span>
+        <span class="w-1 h-1 rounded-full bg-orocl/60"></span>
+        <span>Pasta &amp; pizza</span>
+      </div>
+
+      <div class="reveal d3 mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a href="#reservar" class="inline-flex items-center justify-center gap-2 rounded-full bg-vino text-crema font-600 text-base px-7 py-4 hover:bg-vinocl transition shadow-xl shadow-black/30">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          Reservar por WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Verum%20Franco%20Mes%C3%B3n%20Italiano%2C%2028%20de%20Enero%20175%2C%20Zapopan&destination_place_id=ChIJ7Y5NmrCvKIQRX6Tdpp9jTxo" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 rounded-full border border-crema/40 text-crema font-500 text-base px-7 py-4 hover:bg-crema/10 hover:border-crema transition backdrop-blur-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FRANJA ===================== -->
+<section class="relative bg-vino text-crema">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-5">
+    <ul class="flex flex-wrap justify-center gap-x-7 gap-y-3 text-center text-sm sm:text-base font-500 text-crema/90 uppercase tracking-wide">
+      <li class="inline-flex items-center gap-2 reveal"><span>🍝</span> Pastas al dente</li>
+      <li class="inline-flex items-center gap-2 reveal d1"><span>🍕</span> Pizzas al horno</li>
+      <li class="inline-flex items-center gap-2 reveal d1"><span>🦐</span> Frutti di mare</li>
+      <li class="inline-flex items-center gap-2 reveal d2"><span>🧀</span> Antipasti</li>
+      <li class="inline-flex items-center gap-2 reveal d2"><span>🍷</span> Vinos</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== EL MESÓN ===================== -->
+<section id="meson" class="relative bg-crema overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="reveal">
+        <p class="uppercase tracking-[.28em] text-vino text-xs sm:text-sm mb-4 font-600">El Mesón</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-600 leading-[1.05] text-tinta">Cucina italiana,<br><span class="text-vino-grad italic">come una volta</span></h2>
+        <div class="mt-5 h-px w-24 hairline"></div>
+        <p class="mt-6 text-lg text-tinta2/90 leading-relaxed">
+          Verum Franco es un mesón italiano de los de siempre: pastas hechas al dente, pizzas al horno de masa fina, <span class="text-vino font-600">frutti di mare</span> con langostino, antipasti y tiramisú de la casa. Paredes de ladrillo, buen vino y ese sabor que dan ganas de volver.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-2.5 uppercase tracking-wide text-xs font-600">
+          <span class="rounded-full border border-vino/25 bg-vino/5 px-4 py-1.5 text-tinta2">Pasta &amp; pizza</span>
+          <span class="rounded-full border border-vino/25 bg-vino/5 px-4 py-1.5 text-tinta2">Frutti di mare</span>
+          <span class="rounded-full border border-vino/25 bg-vino/5 px-4 py-1.5 text-tinta2">Carta de vinos</span>
+        </div>
+      </div>
+      <div class="reveal d1 relative">
+        <div class="absolute -inset-3 rounded-[2rem] bg-verde/10 blur-2xl"></div>
+        <img src="img/langostino.jpg" alt="Plato de Verum Franco con langostino" class="relative rounded-[1.6rem] w-full h-auto card-soft">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LA COCINA / ESPECIALIDADES ===================== -->
+<section id="cocina" class="relative bg-crema2">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="uppercase tracking-[.28em] text-vino text-xs sm:text-sm mb-4 font-600">La Cocina</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-600 text-tinta leading-tight">Para compartir<br class="sm:hidden"> a la mesa</h2>
+      <p class="mt-4 text-tinta2/75">Recetas italianas, ingredientes frescos y buena sobremesa.</p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <article class="reveal group rounded-2xl overflow-hidden bg-papel card-soft">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/scampi.jpg" alt="Pasta con langostino" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-display text-2xl font-600 text-vino">Pastas al dente</h3>
+          <p class="mt-1.5 text-sm text-tinta2/75 leading-relaxed">Bolognesa, frutti di mare, ragù di cordero, ravioli y risotto del giorno.</p>
+        </div>
+      </article>
+      <article class="reveal d1 group rounded-2xl overflow-hidden bg-papel card-soft">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/espagueti.jpg" alt="Pizza al horno" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-display text-2xl font-600 text-vino">Pizzas al horno</h3>
+          <p class="mt-1.5 text-sm text-tinta2/75 leading-relaxed">Margherita, 4 formaggi, capricciosa y la Alla Franco de la casa.</p>
+        </div>
+      </article>
+      <article class="reveal d2 group rounded-2xl overflow-hidden bg-papel card-soft">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/piccata.jpg" alt="Piccata de la casa" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-display text-2xl font-600 text-vino">Fuertes &amp; antipasti</h3>
+          <p class="mt-1.5 text-sm text-tinta2/75 leading-relaxed">Provolone, carpaccio, caprese y piccata — para empezar bien.</p>
+        </div>
+      </article>
+      <article class="reveal d3 group rounded-2xl overflow-hidden bg-papel card-soft">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/tiramisu.jpg" alt="Tiramisú de la casa" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-display text-2xl font-600 text-vino">Dolci</h3>
+          <p class="mt-1.5 text-sm text-tinta2/75 leading-relaxed">Tiramisú, natilla y postres italianos para cerrar con broche de oro.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARTA / PRECIOS ===================== -->
+<section id="carta" class="relative bg-crema overflow-hidden">
+  <div class="mx-auto max-w-5xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="text-center reveal">
+      <p class="uppercase tracking-[.28em] text-vino text-xs sm:text-sm mb-4 font-600">La Carta</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-600 text-tinta">Buon <span class="text-vino-grad italic">appetito</span></h2>
+      <p class="mt-4 text-tinta2/75">Una probadita. Pide la carta completa en el lugar.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Pastas -->
+      <div class="reveal rounded-2xl bg-papel p-6 sm:p-7 card-soft">
+        <h3 class="font-display text-2xl font-600 text-verde mb-1">Pasta al dente</h3>
+        <div class="h-px w-full hairline opacity-60 mb-4"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Spaghetti Bolognesa</span><span class="text-vino font-600">$195</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Lasagna della Casa</span><span class="text-vino font-600">$195</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Linguine Frutti di Mare</span><span class="text-vino font-600">$210</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Fusilli Camarón &amp; pesto</span><span class="text-vino font-600">$210</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Rigatoni Ragù di Cordero</span><span class="text-vino font-600">$205</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Ravioli al Gusto</span><span class="text-vino font-600">$205</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Risotto del Giorno</span><span class="text-vino font-600">$220</span></li>
+        </ul>
+      </div>
+      <!-- Pizzas -->
+      <div class="reveal d1 rounded-2xl bg-papel p-6 sm:p-7 card-soft">
+        <h3 class="font-display text-2xl font-600 text-verde mb-1">La Pizza</h3>
+        <div class="h-px w-full hairline opacity-60 mb-4"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Margherita</span><span class="text-vino font-600">$198</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Pepperoni</span><span class="text-vino font-600">$198</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Capricciosa</span><span class="text-vino font-600">$198</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">4 Formaggi</span><span class="text-vino font-600">$205</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">4 Stagioni</span><span class="text-vino font-600">$205</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Alla Franco <span class="text-suave/70 text-sm">· serrano</span></span><span class="text-vino font-600">$210</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Mediterranea</span><span class="text-vino font-600">$210</span></li>
+        </ul>
+      </div>
+      <!-- Antipasti -->
+      <div class="reveal d2 rounded-2xl bg-papel p-6 sm:p-7 card-soft">
+        <h3 class="font-display text-2xl font-600 text-verde mb-1">Antipasti &amp; dolci</h3>
+        <div class="h-px w-full hairline opacity-60 mb-4"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Provolone al horno</span><span class="text-vino font-600">$120</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Berenjena Parmigiana</span><span class="text-vino font-600">$110</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Calamari Fritti</span><span class="text-vino font-600">$170</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Carpaccio del Giorno</span><span class="text-vino font-600">$175</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Ensalada Caprese</span><span class="text-vino font-600">consulta</span></li>
+          <li class="flex justify-between gap-3"><span class="text-tinta2">Tiramisú · Natilla</span><span class="text-vino font-600">consulta</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-sm text-suave/80">Precios de referencia. Consulta la carta de vinos y las especialidades en el lugar.</p>
+  </div>
+</section>
+
+<!-- ===================== GALERIA ===================== -->
+<section id="galeria" class="relative bg-crema2">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="uppercase tracking-[.28em] text-vino text-xs sm:text-sm mb-4 font-600">La Mesa</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-600 text-tinta leading-tight">Del horno<br><span class="text-vino-grad italic">a tu mesa</span></h2>
+    </div>
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="reveal col-span-2 row-span-2 rounded-2xl overflow-hidden card-soft">
+        <img src="img/scampi.jpg" alt="Linguine frutti di mare con langostino" class="w-full h-full object-cover min-h-[260px]">
+      </div>
+      <div class="reveal d1 rounded-2xl overflow-hidden card-soft">
+        <img src="img/espagueti.jpg" alt="Pizza al horno" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+      <div class="reveal d1 rounded-2xl overflow-hidden card-soft">
+        <img src="img/langostino.jpg" alt="Plato con langostino" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+      <div class="reveal d2 rounded-2xl overflow-hidden card-soft">
+        <img src="img/piccata.jpg" alt="Piccata" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+      <div class="reveal d2 rounded-2xl overflow-hidden card-soft">
+        <img src="img/tiramisu.jpg" alt="Tiramisú" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESEÑAS ===================== -->
+<section class="relative bg-crema overflow-hidden">
+  <div class="mx-auto max-w-5xl px-5 sm:px-6 py-20 sm:py-24">
+    <div class="text-center reveal">
+      <div class="inline-flex items-center gap-3 rounded-full border border-vino/25 bg-papel px-5 py-2 card-soft">
+        <span class="text-oro text-lg tracking-tight">★★★★★</span>
+        <span class="font-500 text-sm text-tinta2">4.7 · 1,700+ reseñas en Google</span>
+      </div>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 gap-5 sm:gap-6">
+      <figure class="reveal rounded-2xl bg-papel p-6 sm:p-7 card-soft">
+        <div class="text-oro mb-3">★★★★★</div>
+        <blockquote class="text-tinta2/90 leading-relaxed text-lg">"Una muy agradable sorpresa: la comida es deliciosa. La ensalada caprese y el provolone, ¡buenísimos!"</blockquote>
+        <figcaption class="mt-4 font-500 text-sm text-suave">— Reseña de Google</figcaption>
+      </figure>
+      <figure class="reveal d1 rounded-2xl bg-papel p-6 sm:p-7 card-soft">
+        <div class="text-oro mb-3">★★★★★</div>
+        <blockquote class="text-tinta2/90 leading-relaxed text-lg">"Tenía muy buenos recuerdos de hace años y volví con mi familia: sigue tan rico como lo recordaba."</blockquote>
+        <figcaption class="mt-4 font-500 text-sm text-suave">— Reseña de Google</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVAR ===================== -->
+<section id="reservar" class="relative bg-vino text-crema">
+  <div class="mx-auto max-w-5xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div class="reveal">
+        <p class="uppercase tracking-[.28em] text-orocl text-xs sm:text-sm mb-4 font-500">Reserva tu mesa</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-600 leading-[1.05]">Ti aspettiamo<br><span class="italic text-orocl">a tavola</span></h2>
+        <p class="mt-6 text-lg text-crema/85 leading-relaxed">Llena los datos y te mandamos el mensaje ya listo por WhatsApp. Te confirmamos en un momento — ideal para una cena italiana sin prisa.</p>
+        <div class="mt-6 space-y-2 text-crema/85">
+          <p class="flex items-center gap-3"><span class="text-orocl">🕗</span> Mar a sáb 2:00–11:00 pm · Dom 2:00–6:00 pm · Lun cerrado</p>
+          <p class="flex items-center gap-3"><span class="text-orocl">📞</span> <a href="tel:+523336337449" class="hover:text-orocl transition">33 3633 7449</a></p>
+        </div>
+      </div>
+
+      <form id="form-reserva" class="reveal d1 rounded-2xl bg-papel text-tinta p-6 sm:p-7 shadow-2xl shadow-black/30 space-y-4">
+        <div>
+          <label class="block uppercase tracking-wide text-xs text-suave mb-1.5 font-600" for="r-nombre">Nombre</label>
+          <input id="r-nombre" type="text" required placeholder="Tu nombre"
+                 class="w-full rounded-xl bg-crema border border-tinta/10 focus:border-vino focus:ring-1 focus:ring-vino outline-none px-4 py-3 text-tinta placeholder:text-suave/40">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block uppercase tracking-wide text-xs text-suave mb-1.5 font-600" for="r-fecha">Fecha</label>
+            <input id="r-fecha" type="date" required
+                   class="w-full rounded-xl bg-crema border border-tinta/10 focus:border-vino focus:ring-1 focus:ring-vino outline-none px-4 py-3 text-tinta">
+          </div>
+          <div>
+            <label class="block uppercase tracking-wide text-xs text-suave mb-1.5 font-600" for="r-hora">Hora</label>
+            <input id="r-hora" type="time" required
+                   class="w-full rounded-xl bg-crema border border-tinta/10 focus:border-vino focus:ring-1 focus:ring-vino outline-none px-4 py-3 text-tinta">
+          </div>
+        </div>
+        <div>
+          <label class="block uppercase tracking-wide text-xs text-suave mb-1.5 font-600" for="r-personas">Personas</label>
+          <select id="r-personas" required
+                  class="w-full rounded-xl bg-crema border border-tinta/10 focus:border-vino focus:ring-1 focus:ring-vino outline-none px-4 py-3 text-tinta">
+            <option value="" disabled selected>¿Cuántos van?</option>
+            <option>1 a 2</option><option>3 a 4</option><option>5 a 6</option><option>7 a 10</option><option>Más de 10</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-vino text-crema font-600 text-base px-6 py-4 hover:bg-vinocl transition shadow-lg shadow-vino/25">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          Enviar por WhatsApp
+        </button>
+        <p class="text-center text-xs text-suave/60">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UBICACION / HORARIO ===================== -->
+<section id="ubicacion" class="relative bg-crema">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
+      <div class="reveal">
+        <p class="uppercase tracking-[.28em] text-vino text-xs sm:text-sm mb-4 font-600">Dónde y cuándo</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-600 text-tinta leading-[1.05]">En el corazón<br><span class="text-vino-grad italic">de Zapopan</span></h2>
+
+        <div class="mt-7 flex items-start gap-3 text-tinta2">
+          <span class="text-vino mt-1">📍</span>
+          <p>28 de Enero 175, Zapopan Centro,<br>45100 Zapopan, Jalisco.</p>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="uppercase tracking-wide text-sm text-vino mb-3 font-600">Horario</h3>
+          <ul class="text-tinta2 text-[15px] divide-y divide-tinta/8 max-w-sm">
+            <li class="flex justify-between py-2"><span>Martes a sábado</span><span class="text-suave">2:00 pm – 11:00 pm</span></li>
+            <li class="flex justify-between py-2"><span>Domingo</span><span class="text-suave">2:00 pm – 6:00 pm</span></li>
+            <li class="flex justify-between py-2"><span>Lunes</span><span class="text-suave">Cerrado</span></li>
+          </ul>
+        </div>
+
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Verum%20Franco%20Mes%C3%B3n%20Italiano%2C%2028%20de%20Enero%20175%2C%20Zapopan&destination_place_id=ChIJ7Y5NmrCvKIQRX6Tdpp9jTxo" target="_blank" rel="noopener"
+           class="mt-8 inline-flex items-center gap-2 rounded-full bg-vino text-crema font-600 px-6 py-3.5 hover:bg-vinocl transition shadow-lg shadow-vino/25">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Verum%20Franco%20Mes%C3%B3n%20Italiano%2C%2028%20de%20Enero%20175%2C%20Zapopan&destination_place_id=ChIJ7Y5NmrCvKIQRX6Tdpp9jTxo" target="_blank" rel="noopener"
+         class="reveal d1 group relative block rounded-2xl overflow-hidden card-soft min-h-[320px] lg:min-h-full">
+        <img src="img/mapa.jpg" alt="Ubicación de Verum Franco en el mapa — Zapopan Centro" class="w-full h-full object-cover min-h-[320px] group-hover:scale-[1.03] transition duration-700">
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(30,18,14,.12) 0%, transparent 32%, transparent 60%, rgba(44,20,26,.82) 100%)"></div>
+        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 text-sm font-500 text-white drop-shadow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cda65f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Verum Franco
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-vino text-crema font-600 text-xs uppercase tracking-wide px-3.5 py-2 group-hover:bg-vinocl transition shadow-lg">Ver en Maps</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="relative bg-vino text-crema border-t border-oro/20">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-2.5 leading-none">
+          <span class="text-2xl">🍝</span>
+          <span>
+            <span class="font-display italic font-700 text-2xl text-crema block leading-none">Verum Franco</span>
+            <span class="block text-[10px] font-600 tracking-[.34em] text-orocl -mt-0.5 uppercase">Mesón Italiano</span>
+          </span>
+        </div>
+        <p class="mt-4 text-crema/70 text-sm max-w-xs leading-relaxed">Pastas, pizzas y frutti di mare en un mesón italiano de ladrillo, en Zapopan Centro.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a href="https://wa.me/523336337449" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-crema hover:text-orocl transition">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          WhatsApp · 33 3633 7449
+        </a>
+        <a href="tel:+523336337449" class="inline-flex items-center gap-2.5 text-crema hover:text-orocl transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          Llamar
+        </a>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-crema/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-crema/55">
+      <p>© <span id="year"></span> Verum Franco Mesón Italiano · Zapopan Centro, Jalisco.</p>
+      <p>Cucina italiana come una volta.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLOTANTE ===================== -->
+<a href="https://wa.me/523336337449" target="_blank" rel="noopener" aria-label="WhatsApp"
+   class="fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-2xl shadow-black/40 hover:scale-105 transition">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hamb = document.getElementById('hamb');
+  const mob = document.getElementById('mobmenu');
+  hamb.addEventListener('click', () => { mob.classList.toggle('menu-closed'); mob.classList.toggle('menu-open'); });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mob.classList.add('menu-closed'); mob.classList.remove('menu-open'); }));
+
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 40) nav.classList.add('bg-crema/92','backdrop-blur','shadow-lg','shadow-tinta/10');
+    else nav.classList.remove('bg-crema/92','backdrop-blur','shadow-lg','shadow-tinta/10');
+  };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('form-reserva').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById('r-nombre').value.trim();
+    const fecha = document.getElementById('r-fecha').value;
+    const hora = document.getElementById('r-hora').value;
+    const personas = document.getElementById('r-personas').value;
+    let fechaTxt = fecha;
+    try { fechaTxt = new Date(fecha + 'T00:00').toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long' }); } catch(_){}
+    const texto =
+      '¡Hola Verum Franco! 🍝 Quiero reservar una mesa:\n\n' +
+      '👤 Nombre: ' + nombre + '\n' +
+      '📅 Fecha: ' + fechaTxt + '\n' +
+      '🕗 Hora: ' + hora + '\n' +
+      '👥 Personas: ' + personas + '\n\n' +
+      '¿Me confirman disponibilidad? ¡Gracias!';
+    window.open('https://wa.me/523336337449?text=' + encodeURIComponent(texto), '_blank');
+  });
+</script>
+</body>
+</html>
